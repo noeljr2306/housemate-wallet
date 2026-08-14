@@ -1,0 +1,13 @@
+// Housemate Wallet — Prisma schema
+// Phase 1: connection + tooling only. Models are added incrementally,
+// starting with User/auth models in Phase 2, so each phase's schema
+// change is reviewable on its own instead of arriving as one giant diff.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
