@@ -62,3 +62,46 @@ Visit **http://localhost:3000**.
 ---
 
 ## Project structure
+src/
+├── app/
+│ ├── (auth)/ # login, signup — unauthenticated routes
+│ ├── (app)/ # dashboard, household, expenses, activity, settings
+│ └── api/ # route handlers (used where server actions don't fit)
+├── components/
+│ ├── ui/ # shadcn/ui primitives
+│ └── shared/ # app-specific reusable components
+├── server/
+│ ├── actions/ # server actions — thin, delegate to services
+│ ├── services/ # business logic, incl. ALL financial calculations
+│ └── auth/ # Auth.js configuration
+├── lib/
+│ ├── prisma.ts # Prisma client singleton
+│ ├── env.ts # zod-validated environment variables
+│ └── utils.ts # cn() helper for shadcn/ui components
+└── types/
+
+tests/
+├── unit/ # e.g. split-calculation math
+├── integration/ # e.g. create household → add expense → check balance
+└── e2e/ # Playwright, added in a later phase
+
+**Rule this structure enforces:** all financial logic lives in
+`server/services` (backed by `lib/money.ts`, added in Phase 4). Components
+render results — they never calculate a split or a balance themselves.
+
+---
+
+## Development approach
+
+This project is being built in phases — foundation → auth → households →
+expenses → balances → recurring bills → activity/notifications → receipts →
+analytics → polish → security audit → deployment. Each phase ships complete
+and tested before the next one starts. See the Phase 0 planning notes for
+the full roadmap and definition of done per phase.
+
+---
+
+## Status
+
+🚧 **Phase 1 — Project foundation.** Auth, households, and expenses are not
+yet implemented.
